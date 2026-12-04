@@ -181,6 +181,60 @@
       line-height: 1.7;
       margin-bottom: 8px;
     }
+    .aoc-toggle {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .aoc-toggle .aoc-chevron {
+      transition: transform 0.2s;
+      font-size: 14px;
+    }
+    .aoc-toggle[aria-expanded="true"] .aoc-chevron {
+      transform: rotate(180deg);
+    }
+    .aoc-panel {
+      background: #f6f8fc;
+      border: 1px solid #dde4f2;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 6px 0 14px 0;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .aoc-panel .aoc-tagline {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .aoc-panel .aoc-datetime {
+      font-weight: 600;
+      color: #224195;
+      margin-bottom: 14px;
+    }
+    .aoc-panel p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+    .aoc-panel .aoc-mod {
+      margin-top: 14px;
+      font-weight: 600;
+    }
+    .aoc-panel .aoc-panellist-label {
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #999;
+      margin-top: 4px;
+    }
+    .aoc-panel ul {
+      margin: 6px 0 0 0;
+      padding-left: 20px;
+    }
+    .aoc-panel ul li {
+      margin-bottom: 4px;
+    }
   </style>
   <!-- Area Start-->
     <section id="paper" class="section-padding text-left">
@@ -2269,6 +2323,28 @@
                 <li class="list-group-item">Cultural fest</li>
                 <li class="list-group-item">Startup Panel Discussion</li>
                 <li class="list-group-item">PhD Clinic</li>
+                <li class="list-group-item">
+                  <div class="aoc-toggle" data-toggle="collapse" data-target="#aocTestbedPanel" aria-expanded="false" aria-controls="aocTestbedPanel">
+                    AOC Testbed: From Lab to Field
+                    <span class="aoc-chevron">&#9660;</span>
+                  </div>
+                  <div class="collapse" id="aocTestbedPanel">
+                    <div class="aoc-panel">
+                      <div class="aoc-tagline">See the testbed live, and hear from those who funded, built and reviewed it</div>
+                      <div class="aoc-datetime">Friday, 11 December 2026 &middot; 3:00&ndash;3:45 PM</div>
+                      <p>The Advanced Optical Communication (AOC) Testbed is a government-funded project, supported by the Department of Telecommunications (DoT), that brings together universities and industry to build and test India's own optical communication technology, taking it from the lab into real-world use. It is the first project of its kind in India to get this level of government backing, and it supports India's Bharat 6G Vision, which aims to make India a leading contributor to 6G technology by 2030. This panel brings together the people behind the project, from DoT, C-DOT, the technical review group, and the researchers who built it, to talk about what they achieved and why it matters for Indian industry. The session also includes a live remote demo of the four-core optical fibre testbed at IIT Madras.</p>
+                      <div class="aoc-mod">Moderator: Prof. Deepa Venkitesh, IIT Madras (Project Lead)</div>
+                      <div class="aoc-panellist-label">Panellists</div>
+                      <ul>
+                        <li>Senior official, Department of Telecommunications (DoT), Govt. of India</li>
+                        <li>Senior official, Centre for Development of Telematics (C-DOT), Govt. of India</li>
+                        <li>Prof. B. P. Pal (Technical Review Group)</li>
+                        <li>Prof. M. R. Shenoy (Technical Review Group)</li>
+                        <li>Consortium Principal Investigators from Academia and Industry</li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
               </ul>
               </div>
             </div>

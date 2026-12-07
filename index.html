@@ -323,18 +323,32 @@
                 vertical-align: middle;
                 animation: newBadgePulse 1.6s ease-in-out infinite;
               }
+              .banner-track {
+                overflow: hidden;
+                width: 100%;
+                white-space: nowrap;
+              }
+              .banner-track h4 {
+                display: inline-block;
+                white-space: nowrap;
+                margin: 0;
+                padding-left: 20%;
+                animation: bannerScroll 32s linear infinite;
+              }
+              @keyframes bannerScroll {
+                0%   { transform: translateX(0); }
+                100% { transform: translateX(-100%); }
+              }
             </style>
-            <marquee id="submission-banner" behavior="scroll" direction="left">
+            <div id="submission-banner" class="banner-track">
                 <h4>
                   &nbsp;&nbsp;&bull;&nbsp;&nbsp;
-                  <span class="badge-new">NEW</span> Hostel Accommodation Booking for Students/PostDocs Extended to December 5, 2026 <span class="badge-new">NEW</span>
-                  &nbsp;&nbsp;&bull;&nbsp;&nbsp;
-                  <span class="badge-closed">CLOSED</span> Submission for Photonics 2026 is closed. <span class="badge-closed">CLOSED</span>
+                  <span class="badge-new">NEW</span> Photonics 2026 has not specified a particular poster format. The poster board supports a maximum size of A0 (Portrait). <span class="badge-new">NEW</span>
                   &nbsp;&nbsp;&bull;&nbsp;&nbsp;
                 </h4>
-              </marquee>
+              </div>
             <div class="announcement-box" style="background-color: #eef2fa; border-left: 5px solid #f4a300; padding: 16px 20px; margin: 20px 0; border-radius: 6px;">
-              <h5 style="color: #224195; font-weight: 700; margin-bottom: 8px; text-align: center;"><span style="font-size: 1.8em; line-height: 0; vertical-align: middle;">&bull;</span>&nbsp;&nbsp;<span class="badge-new">NEW</span> Technical Program Now Available <span class="badge-new" style="margin: 0 0 0 8px;">NEW</span>&nbsp;&nbsp;<span style="font-size: 1.8em; line-height: 0; vertical-align: middle;">&bull;</span></h5>
+              <h5 style="color: #224195; font-weight: 700; margin-bottom: 8px; text-align: center;"><span style="font-size: 1.8em; line-height: 0; vertical-align: middle;">&bull;</span>&nbsp;&nbsp;Technical Program Now Available&nbsp;&nbsp;<span style="font-size: 1.8em; line-height: 0; vertical-align: middle;">&bull;</span></h5>
               <p style="margin: 0 0 16px 0; color: #333;">The PHOTONICS 2026 Technical Program has been released. Explore the complete schedule below.</p>
               <div style="display: flex; justify-content: center; margin-top: 4px;">
                 <a href="/program#schedule" class="btn btn-common btn-sm">View Schedule</a>

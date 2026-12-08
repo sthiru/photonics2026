@@ -197,14 +197,43 @@
     }
     /* uniform headings, text spacing and bulleted list across this page */
     #travel h2,
-    #travel h3 {
+    #travel h3,
+    #how-to-reach h2 {
       border-bottom: groove;
       padding-bottom: 8px;
       margin-bottom: 16px;
     }
-    #travel p {
+    /* How to Reach subsection headings read as subheadings, not full-width main headings */
+    #how-to-reach h3 {
+      display: inline-block;
+      font-size: 20px;
+      color: #212121;
+      border-bottom: 2px solid #dde4f2;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+    #travel p,
+    #how-to-reach p {
       line-height: 1.7;
       margin-bottom: 8px;
+    }
+    #how-to-reach .how-to-reach-bullets {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+    #how-to-reach .how-to-reach-bullets > li {
+      display: list-item;
+      list-style: disc;
+      padding: 4px 0;
+    }
+    #how-to-reach .how-to-reach-steps {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+    #how-to-reach .how-to-reach-steps > li {
+      display: list-item;
+      list-style: decimal;
+      padding: 4px 0;
     }
     #travel .badge-pill {
       margin-bottom: 12px;
@@ -223,6 +252,163 @@
     }
   </style>
   <!-- Area Start-->
+    <section id="how-to-reach" class="section-padding text-left">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <div class="content">
+              <h2>How to Reach IIT Hyderabad</h2>
+              <p>Indian Institute of Technology Hyderabad, Kandi, Sangareddy, Telangana &ndash; 502284</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campus Location -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>Campus Location</h3>
+            <iframe src="https://www.google.com/maps?q=IIT+Hyderabad,+Kandi,+Sangareddy,+Telangana+502284&output=embed"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="text-center" style="margin-top: 12px;">
+              <a href="https://maps.app.goo.gl/RiNiQccJSPUA1Xka6" target="_blank" class="btn btn-common btn-lg">Open in Google Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- By Car / Bike / Cab -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>By Car / Bike / Cab <small>(from major city bus stations)</small></h3>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>From</th>
+                  <th>Route</th>
+                  <th>Approx. Shortest Distance (km)</th>
+                  <th>Google Route Map</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="2">Mahatma Gandhi Bus Station (MGBS or Imliban)</td>
+                  <td>MGBS&ndash;Nampally Railway Station&ndash;Lakdikapul&ndash;Mehdipatnam&ndash;Gachibowli&ndash;Lingampally&ndash;Patancheru (PTC)&ndash;Isnapur&ndash;IITH</td>
+                  <td>60 km</td>
+                  <td><a href="https://maps.app.goo.gl/ZwioBfX15j5Y9PJA6" target="_blank">View route</a></td>
+                </tr>
+                <tr>
+                  <td>MGBS&ndash;Nampally Railway Station&ndash;Lakdikapul&ndash;Ameerpet&ndash;Kukatpally&ndash;Miyapur&ndash;Lingampally&ndash;Patancheru (PTC)&ndash;Isnapur&ndash;IITH</td>
+                  <td>65 km</td>
+                  <td><a href="https://maps.app.goo.gl/cvNMMqMpchS4FNm19" target="_blank">View route</a></td>
+                </tr>
+                <tr>
+                  <td>Jubilee Bus Station (JBS)</td>
+                  <td>Secunderabad Railway Station&ndash;JBS&ndash;Balanagar&ndash;Kukatpally&ndash;Miyapur&ndash;Lingampally&ndash;Patancheru (PTC)&ndash;Isnapur&ndash;IITH</td>
+                  <td>50 km</td>
+                  <td><a href="https://maps.app.goo.gl/w6Mgt4ZABmCrCDHM9" target="_blank">View route</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- By Bus -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>By Bus</h3>
+            <p><strong>District buses:</strong> From MGBS or JBS, board district buses towards Sangareddy / Zaheerabad / Narayankhed. Get down at the IITH bus stop.</p>
+            <p><strong>City Buses:</strong> Board the following buses from major city bus stations towards Patancheru:</p>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Bus Numbers</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MGBS</td>
+                  <td>Patancheru</td>
+                  <td>225C/A, 225C, 218, 217</td>
+                </tr>
+                <tr>
+                  <td>JBS <br><small>(Note: Boarding can be done at Secunderabad Railway Station also)</small></td>
+                  <td>Patancheru</td>
+                  <td>219, 226, 226A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- From City Railway Stations -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>From City Railway Stations</h3>
+            <ul class="how-to-reach-bullets">
+              <li><strong>From Nampally railway station</strong>, take a city bus that starts from MGBS (as shown above).</li>
+              <li><strong>From Secunderabad railway station</strong>, board a city bus towards Patancheru (PTC) that starts here.</li>
+              <li><strong>From Lingampally railway station</strong>:
+                <ul class="how-to-reach-bullets">
+                  <li>Come to Lingampally bus stop by share auto.</li>
+                  <li>Board district buses to Sangareddy/Zaheerabad/Narayankhed, take the ticket to IITH.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- By Metro -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>By Metro</h3>
+            <p style="margin-bottom: 4px;"><strong>From MGBS:</strong></p>
+            <ol class="how-to-reach-steps">
+              <li>Board metro at MGBS going towards Ameerpet.</li>
+              <li>Disembark at Ameerpet.</li>
+              <li>Board a metro train going towards Miyapur.</li>
+              <li>Take bus <strong>219 or 218</strong> from Miyapur Metro Station that is going from MGBS or JBS towards Patancheru.</li>
+              <li>From Patancheru you can take district buses.</li>
+            </ol>
+            <p style="margin-top: 16px; margin-bottom: 4px;"><strong>From JBS:</strong></p>
+            <ol class="how-to-reach-steps">
+              <li>Board metro at JBS going towards Miyapur.</li>
+              <li>Take bus <strong>219 or 218</strong> from Miyapur Metro Station that is coming from MGBS or JBS towards Patancheru.</li>
+              <li>From Patancheru you can take district buses.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- From RGIA Airport -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>From Rajiv Gandhi International Airport (RGIA)</h3>
+            <p><strong>By Car/Cab:</strong> Take ORR, get down at Patancheru exit, go towards Mumbai Highway on NH65 and reach IITH.</p>
+            <p><strong>By Bus:</strong> Take a &ldquo;PUSHPAK&rdquo; airport bus up to Gachibowli flyover. Take a bus that is going from MGBS towards Patancheru. Bus timings are mentioned <a href="https://tgsrtc.telangana.gov.in/Airport-Pushpak-Bus-Timings.php" target="_blank">here</a>.</p>
+          </div>
+        </div>
+
+        <!-- Intra-IITH Travel -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>Intra-IITH Travel</h3>
+            <p>Please check the campus bus schedule here: <a href="https://www.iith.ac.in/bus_schedule/" target="_blank">https://www.iith.ac.in/bus_schedule/</a></p>
+          </div>
+        </div>
+
+        <!-- Campus Map -->
+        <div class="row" style="padding: 20px 0px 20px 0px;">
+          <div class="col-lg-12 col-md-12 col-xs-12">
+            <h3>Campus Map</h3>
+            <div class="text-center">
+              <img src="/img/campus-map.webp" class="img-fluid" alt="IIT Hyderabad Photonics 2026 campus map">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
     <section id="travel" class="section-padding text-left">
       <div class="container">
          <div class="row">

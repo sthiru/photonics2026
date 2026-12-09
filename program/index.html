@@ -167,6 +167,23 @@
 
     
   <style>
+    @keyframes newBadgePulse {
+      0%   { transform: scale(1);    opacity: 1;   }
+      50%  { transform: scale(1.12); opacity: 0.75; }
+      100% { transform: scale(1);    opacity: 1;   }
+    }
+    .badge-new {
+      display: inline-block;
+      background-color: #e63946;
+      color: #ffffff;
+      font-size: 0.65em;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-right: 8px;
+      vertical-align: middle;
+      animation: newBadgePulse 1.6s ease-in-out infinite;
+    }
     /* uniform, full-width groove underline under every section heading on this page (not individual speaker-card names) */
     #paper .row > h3,
     #paper .content > h2 {
@@ -2326,6 +2343,17 @@
               </div>
               <div class="row justify-content-bt">
                 <p>Photonics 2026 has not specified a particular poster format. The poster board supports a maximum size of A0 (Portrait).</p>
+                <div class="announcement-box" style="background-color: #fff3cd; border-left: 5px solid #f4a300; padding: 16px 20px; margin: 20px 0; border-radius: 6px;">
+                  <h5 style="color: #224195; font-weight: 700; margin-bottom: 8px; text-align: center;">
+                    <span style="font-size: 1.8em; line-height: 0; vertical-align: middle;">&bull;</span>&nbsp;&nbsp;
+                    <span class="badge-new">NEW</span> Poster Session Schedule Now Available <span class="badge-new" style="margin: 0 0 0 8px;">NEW</span>
+                    &nbsp;&nbsp;<span style="font-size: 1.8em; line-height: 0; vertical-align: middle;">&bull;</span>
+                  </h5>
+                  <p style="margin: 0 0 16px 0; color: #224195; text-align: center;">The PHOTONICS 2026 Poster Session Schedule has been released. View the complete list of poster presentations across all four days.</p>
+                  <div style="display: flex; justify-content: center; margin-top: 4px;">
+                    <a href="https://drive.google.com/file/d/1hOiF3qyRzsb--ZCHj6FS0oX31l8NnY7m/view?usp=sharing" target="_blank" class="btn btn-common btn-sm">View Poster Schedule</a>
+                  </div>
+                </div>
               </div>
             </div>
             <div id="special" class="speaker" style="margin-top: 40px;">

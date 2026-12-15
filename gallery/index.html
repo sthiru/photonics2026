@@ -169,198 +169,21 @@
     
 
     
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
-  <style>
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    @media (max-width: 767px) {
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    .gallery-item {
-      position: relative;
-    }
-    .gallery-grid a.gallery-thumb {
-      display: block;
-      overflow: hidden;
-      border-radius: 4px;
-    }
-    .gallery-grid a.gallery-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      aspect-ratio: 3 / 2;
-      transition: transform 0.3s ease;
-    }
-    .gallery-grid a.gallery-thumb:hover img {
-      transform: scale(1.05);
-    }
-    .gallery-select-label {
-      display: none;
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 5;
-      cursor: pointer;
-    }
-    #gallery-page.selecting .gallery-select-label {
-      display: block;
-    }
-    .gallery-toolbar {
-      margin-bottom: 15px;
-    }
-    .gallery-toolbar #gallery-select-mode-toggle.btn-outline-primary {
-      color: #224195;
-    }
-    .gallery-toolbar #gallery-select-mode-toggle.btn-outline-primary:hover {
-      color: #fff;
-    }
-    .gallery-toolbar #gallery-select-mode-toggle.btn-secondary {
-      color: #fff;
-    }
-    .gallery-select-label input {
-      position: absolute;
-      opacity: 0;
-      width: 28px;
-      height: 28px;
-      margin: 0;
-      cursor: pointer;
-    }
-    .gallery-select-box {
-      position: relative;
-      display: block;
-      width: 28px;
-      height: 28px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 2px solid #224195;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .gallery-select-label input:checked + .gallery-select-box {
-      background: #224195;
-      border-color: #224195;
-    }
-    .gallery-select-label input:checked + .gallery-select-box:after {
-      content: '';
-      position: absolute;
-      top: 7px;
-      left: 9px;
-      width: 7px;
-      height: 13px;
-      border: solid #fff;
-      border-width: 0 3px 3px 0;
-      transform: rotate(45deg);
-    }
-    .gallery-selection-bar {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      background: #fff;
-      border-radius: 8px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-      padding: 10px 16px;
-      display: none;
-      align-items: center;
-      gap: 12px;
-      z-index: 1000;
-      color: #212121;
-    }
-    .gallery-selection-bar #gallery-clear-selected {
-      color: #6c757d;
-    }
-    .gallery-selection-bar #gallery-clear-selected:hover {
-      color: #fff;
-    }
-  </style>
-  <!-- Area Start-->
-  <section id="gallery-page" class="section-padding text-left wow fadeInLeft" data-wow-delay="0.5s">
+  <section id="gallery" class="section-padding text-left">
     <div class="container">
       <div class="row">
         <div class="col-lg-12 col-md-12 col-xs-12">
-          <h2 class="title">Gallery</h2>
-          <p class="lead" style="border-top: groove; padding: 20px 0 20px 0;">
-            Glimpses from Photonics 2026 IIT Hyderabad.
+          <h2 style="border-bottom: groove;">Gallery</h2>
+          <p style="margin: 16px 0 28px 0;">
+            Photos from PHOTONICS 2026 are available on Google Drive. Click below to view and download.
           </p>
-        </div>
-      </div>
-
-      <div class="gallery-toolbar">
-        <button type="button" id="gallery-select-mode-toggle" class="btn btn-outline-primary btn-sm">Select Photos to Download</button>
-      </div>
-
-      <ul class="nav nav-tabs" id="galleryTabs" role="tablist">
-        
-        <li class="nav-item">
-          <a class="nav-link active" id="day-0-tab" data-toggle="tab" href="#day-0" role="tab" aria-controls="day-0" aria-selected="true">Day 0</a>
-        </li>
-        
-        <li class="nav-item">
-          <a class="nav-link" id="day-1-tab" data-toggle="tab" href="#day-1" role="tab" aria-controls="day-1" aria-selected="false">Day 1</a>
-        </li>
-        
-        <li class="nav-item">
-          <a class="nav-link" id="day-2-tab" data-toggle="tab" href="#day-2" role="tab" aria-controls="day-2" aria-selected="false">Day 2</a>
-        </li>
-        
-        <li class="nav-item">
-          <a class="nav-link" id="day-3-tab" data-toggle="tab" href="#day-3" role="tab" aria-controls="day-3" aria-selected="false">Day 3</a>
-        </li>
-        
-        <li class="nav-item">
-          <a class="nav-link" id="day-4-tab" data-toggle="tab" href="#day-4" role="tab" aria-controls="day-4" aria-selected="false">Day 4</a>
-        </li>
-        
-      </ul>
-
-      <div class="tab-content" id="galleryTabsContent" style="padding-top: 20px;">
-        
-        <div class="tab-pane fade show active" id="day-0" role="tabpanel" aria-labelledby="day-0-tab">
-          <div class="gallery-grid pswp-gallery" id="gallery-day-0">
-            <p class="gallery-empty-msg" style="grid-column:1/-1;text-align:center;color:#888;">Loading photos&hellip;</p>
+          <div style="display: flex; justify-content: center;">
+            <a href="https://drive.google.com/drive/folders/1TapM-Q_HbxTuVtx0qR8UnYGcBwLwq0lD?usp=sharing" target="_blank" class="btn btn-common btn-lg">View Gallery</a>
           </div>
         </div>
-        
-        <div class="tab-pane fade" id="day-1" role="tabpanel" aria-labelledby="day-1-tab">
-          <div class="gallery-grid pswp-gallery" id="gallery-day-1">
-            <p class="gallery-empty-msg" style="grid-column:1/-1;text-align:center;color:#888;">Loading photos&hellip;</p>
-          </div>
-        </div>
-        
-        <div class="tab-pane fade" id="day-2" role="tabpanel" aria-labelledby="day-2-tab">
-          <div class="gallery-grid pswp-gallery" id="gallery-day-2">
-            <p class="gallery-empty-msg" style="grid-column:1/-1;text-align:center;color:#888;">Loading photos&hellip;</p>
-          </div>
-        </div>
-        
-        <div class="tab-pane fade" id="day-3" role="tabpanel" aria-labelledby="day-3-tab">
-          <div class="gallery-grid pswp-gallery" id="gallery-day-3">
-            <p class="gallery-empty-msg" style="grid-column:1/-1;text-align:center;color:#888;">Loading photos&hellip;</p>
-          </div>
-        </div>
-        
-        <div class="tab-pane fade" id="day-4" role="tabpanel" aria-labelledby="day-4-tab">
-          <div class="gallery-grid pswp-gallery" id="gallery-day-4">
-            <p class="gallery-empty-msg" style="grid-column:1/-1;text-align:center;color:#888;">Loading photos&hellip;</p>
-          </div>
-        </div>
-        
       </div>
     </div>
   </section>
-
-  <div id="gallery-selection-bar" class="gallery-selection-bar">
-    <span id="gallery-selection-count">0 selected</span>
-    <button type="button" id="gallery-download-selected" class="btn btn-primary btn-sm">Download Selected</button>
-    <button type="button" id="gallery-clear-selected" class="btn btn-outline-secondary btn-sm">Clear</button>
-  </div>
-
-  <script type="module" src="../js/gallery.js"></script>
 
 
     <footer>

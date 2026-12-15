@@ -1,9 +1,6 @@
 import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js';
 
-for (let day = 0; day < 5; day++) {
-  const gallery = document.querySelector('#gallery-day-' + day);
-  if (!gallery) continue;
-
+function initLightbox(day) {
   const lightbox = new PhotoSwipeLightbox({
     gallery: '#gallery-day-' + day,
     children: 'a.gallery-thumb',
@@ -34,6 +31,81 @@ for (let day = 0; day < 5; day++) {
   });
 
   lightbox.init();
+}
+
+function buildGalleryItem(day, n, photo, src) {
+  if (!src) src = '/img/gallery/day-' + day + '/' + photo.file;
+
+  const item = document.createElement('div');
+  item.className = 'gallery-item';
+
+  const link = document.createElement('a');
+  link.className = 'gallery-thumb';
+  link.href = src;
+  link.target = '_blank';
+  link.setAttribute('data-pswp-width', photo.w);
+  link.setAttribute('data-pswp-height', photo.h);
+
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = 'Day ' + day + ' photo';
+  img.loading = 'lazy';
+  link.appendChild(img);
+
+  const label = document.createElement('label');
+  label.className = 'gallery-select-label';
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.className = 'gallery-select';
+  checkbox.dataset.day = day;
+  checkbox.dataset.n = n;
+  checkbox.dataset.src = src;
+
+  const box = document.createElement('span');
+  box.className = 'gallery-select-box';
+
+  label.appendChild(checkbox);
+  label.appendChild(box);
+
+  item.appendChild(link);
+  item.appendChild(label);
+  return item;
+}
+
+function showPlaceholders(grid, day) {
+  grid.innerHTML = '';
+  for (let n = 1; n <= 24; n++) {
+    grid.appendChild(buildGalleryItem(day, n, { w: 1600, h: 1067 }, '/img/gallery/placeholder.jpg'));
+  }
+}
+
+async function loadDay(day) {
+  const grid = document.querySelector('#gallery-day-' + day);
+  if (!grid) return;
+
+  try {
+    const response = await fetch('/img/gallery/day-' + day + '/manifest.json');
+    const manifest = await response.json();
+    const photos = manifest.photos || [];
+
+    if (photos.length === 0) {
+      showPlaceholders(grid, day);
+    } else {
+      grid.innerHTML = '';
+      photos.forEach((photo, index) => {
+        grid.appendChild(buildGalleryItem(day, index + 1, photo));
+      });
+    }
+  } catch (err) {
+    showPlaceholders(grid, day);
+  }
+
+  initLightbox(day);
+}
+
+for (let day = 0; day < 5; day++) {
+  loadDay(day);
 }
 
 // --- Multi-select + download (selection spans all day tabs) ---

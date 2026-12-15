@@ -36,24 +36,22 @@ for (let day = 0; day < 5; day++) {
   lightbox.init();
 }
 
-// --- Multi-select + download ---
+// --- Multi-select + download (selection spans all day tabs) ---
 
-function getActiveTabPane() {
-  return document.querySelector('.tab-pane.active') || document.querySelector('.tab-pane.show');
+function getAllChecked() {
+  return [...document.querySelectorAll('.gallery-select:checked')];
 }
 
-function updateSelectionBar(paneOverride) {
+function updateSelectionBar() {
   const bar = document.getElementById('gallery-selection-bar');
   const countEl = document.getElementById('gallery-selection-count');
   if (!bar || !countEl) return;
 
-  const pane = paneOverride || getActiveTabPane();
-  const checked = pane ? pane.querySelectorAll('.gallery-select:checked') : [];
-  const count = checked.length;
+  const count = getAllChecked().length;
 
   if (count > 0) {
     bar.style.display = 'flex';
-    countEl.textContent = count + (count === 1 ? ' selected' : ' selected');
+    countEl.textContent = count + ' selected';
   } else {
     bar.style.display = 'none';
   }
@@ -95,20 +93,10 @@ if (galleryPage && selectModeToggle) {
   });
 }
 
-document.querySelectorAll('#galleryTabs .nav-link').forEach((tabLink) => {
-  tabLink.addEventListener('click', () => {
-    const targetSelector = tabLink.getAttribute('href');
-    const targetPane = targetSelector ? document.querySelector(targetSelector) : null;
-    updateSelectionBar(targetPane);
-  });
-});
-
 const clearBtn = document.getElementById('gallery-clear-selected');
 if (clearBtn) {
   clearBtn.addEventListener('click', () => {
-    const pane = getActiveTabPane();
-    if (!pane) return;
-    pane.querySelectorAll('.gallery-select:checked').forEach((cb) => {
+    getAllChecked().forEach((cb) => {
       cb.checked = false;
     });
     updateSelectionBar();
@@ -118,9 +106,7 @@ if (clearBtn) {
 const downloadBtn = document.getElementById('gallery-download-selected');
 if (downloadBtn) {
   downloadBtn.addEventListener('click', async () => {
-    const pane = getActiveTabPane();
-    if (!pane) return;
-    const checked = [...pane.querySelectorAll('.gallery-select:checked')];
+    const checked = getAllChecked();
     if (checked.length === 0) return;
 
     if (checked.length === 1) {
@@ -145,7 +131,7 @@ if (downloadBtn) {
 
       const content = await zip.generateAsync({ type: 'blob' });
       const zipUrl = URL.createObjectURL(content);
-      triggerDownload(zipUrl, 'photonics2026-gallery-day-' + checked[0].dataset.day + '.zip');
+      triggerDownload(zipUrl, 'photonics2026-gallery-selected.zip');
       URL.revokeObjectURL(zipUrl);
     } finally {
       downloadBtn.disabled = false;
